@@ -39,13 +39,18 @@ const descripciones = [
   "Amante del diseño centrado en el usuario y de construir interfaces simples pero efectivas.",
 ];
 
-export const usuarios = Array.from({ length: 20 }, (_, i) => ({
-  id: i + 1,
-  nombre: nombres[i],
-  categoria: categorias[i % categorias.length],
-  rol: roles[i % roles.length],
-  descripcion: descripciones[i % descripciones.length],
-  tags: tagsPool[i % tagsPool.length],
-  foto: `https://i.pravatar.cc/150?img=${i + 1}`,
-  badge: "DOCENTE",
-}));
+export const usuarios = Array.from({ length: 20 }, (_, i) => {
+  const genero = i % 2 === 0 ? "men" : "women";
+  const indice = Math.floor(i / 2);
+
+  return {
+    id: i + 1,
+    nombre: nombres[i],
+    categoria: categorias[i % categorias.length],
+    rol: roles[i % roles.length],
+    descripcion: descripciones[i % descripciones.length],
+    tags: tagsPool[i % tagsPool.length],
+    foto: `https://randomuser.me/api/portraits/${genero}/${indice}.jpg`,
+    badge: "DOCENTE",
+  };
+});
